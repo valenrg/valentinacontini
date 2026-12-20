@@ -48,6 +48,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .fallback p{max-width:40ch;background:var(--glass);padding:14px 18px;border-radius:12px;border:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){.ui{transition:none}}
 .meta{display:flex;align-items:center;gap:8px}.dot{width:6px;height:6px;border-radius:50%;background:var(--ink-dim);flex:none}.dot.live{background:#9fe0c8}.placard p.tick{margin-top:4px;text-transform:none;letter-spacing:.02em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(70ch,calc(100vw - 32px))}
+@media (max-width:700px){.placard p.tick{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.45}}
 </style>
 </head>
 <body>
