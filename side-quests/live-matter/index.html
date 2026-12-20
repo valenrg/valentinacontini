@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Matter — Valentina Contini</title>
+<link rel="canonical" href="https://www.valentinacontini.eu/side-quests/live-matter/">
+<meta name="description" content="Generative artworks by Valentina Contini that run live in the browser and answer to touch, sound and streams of data.">
+<meta property="og:title" content="Live Matter">
+<meta property="og:description" content="Generative artworks that run live in the browser and answer to touch, sound and streams of data.">
+<meta property="og:url" content="https://www.valentinacontini.eu/side-quests/live-matter/">
+<meta property="og:site_name" content="Valentina Contini">
+<meta property="og:image" content="https://www.valentinacontini.eu/side-quests/live-matter/tide-of-edits/thumb.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0F0E11">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+  /* Layout: a dark exhibition catalogue. Masthead with statement, then a ruled grid of works, then visitor notes.
+     Own identity: bone text on a violet-black wall, one lilac signal colour, a soft serif against a technical mono. */
+  --wall:#0F0E11;
+  --bone:#ECE8E1;
+  --dim:#A39DA8;
+  --rule:rgba(236,232,225,.16);
+  --signal:#B9A6FF;
+  --font-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--wall)}
+body{margin:0;background:var(--wall);color:var(--bone);font-family:var(--font-display);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.shell{max-width:1320px;margin:0 auto;padding:0 clamp(16px,4vw,56px)}
+.mono{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;line-height:1.6}
+
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:20px 0;border-bottom:1px solid var(--rule);color:var(--dim)}
+.top b{color:var(--bone);font-weight:500}
+
+.mast{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px clamp(24px,5vw,72px);align-items:end;padding:clamp(40px,8vw,104px) 0 clamp(32px,5vw,56px)}
+h1{font-weight:300;font-size:clamp(56px,11vw,168px);line-height:.86;letter-spacing:-.035em;margin:0;text-wrap:balance}
+h1 em{font-style:italic;color:var(--signal)}
+.statement{margin:0;max-width:44ch;font-size:clamp(17px,1.6vw,20px);color:var(--bone)}
+.statement span{color:var(--dim)}
+
+.count{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);color:var(--dim)}
+
+.works{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(16px,2.4vw,32px)}
+/* three across, except with exactly four works, which sit two by two */
+@media (min-width:1001px){.works:has(> .work:nth-child(3)):not(:has(> .work:nth-child(4):last-child)){grid-template-columns:repeat(3,minmax(0,1fr))}}
+.work{border-bottom:1px solid var(--rule)}
+.work a{display:flex;flex-direction:column;gap:14px;padding:clamp(20px,2.6vw,32px) 0 28px;text-decoration:none;height:100%}
+.work a:focus-visible{outline:2px solid var(--signal);outline-offset:6px}
+.no{color:var(--dim)}
+.frame{position:relative;aspect-ratio:3/2;overflow:hidden;background:#000;border:1px solid var(--rule)}
+.frame img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .6s ease;filter:saturate(.92)}
+.work a:hover .frame img,.work a:focus-visible .frame img{transform:scale(1.035);filter:saturate(1.08)}
+.work h2{font-weight:400;font-size:clamp(28px,2.6vw,36px);line-height:1;letter-spacing:-.02em;margin:4px 0 0;text-wrap:balance}
+.work p{margin:0;color:var(--dim);font-size:16px;max-width:42ch}
+.inputs{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.inputs li{font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;padding:3px 8px;border:1px solid var(--rule);color:var(--bone)}
+.inputs li.data{border-color:var(--signal);color:var(--signal)}
+.enter{margin-top:auto;display:inline-flex;gap:10px;align-items:center;font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--bone)}
+.enter i{font-style:normal;transition:transform .22s ease}
+.work a:hover .enter i,.work a:focus-visible .enter i{transform:translateX(5px)}
+.work a:hover h2,.work a:focus-visible h2{color:var(--signal)}
+
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(16px,2.4vw,32px);padding:clamp(40px,6vw,72px) 0}
+.notes h3{font-family:var(--font-mono);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--signal);margin:0 0 10px}
+.notes p{margin:0;color:var(--dim);font-size:16px;max-width:40ch}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:20px 0 32px;border-top:1px solid var(--rule);color:var(--dim)}
+
+footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+footer{align-items:center}
+footer nav a{text-decoration:none;padding:12px 0;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}
+footer nav a:hover,footer nav a:focus-visible{color:var(--signal);text-decoration:underline;text-underline-offset:4px}
+@media (max-width:1000px){
+  .mast{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .works,.notes{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .frame img,.enter i{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top mono">
+    <span><b>Live Matter</b> &middot; generative works by Valentina Contini</span>
+    <span>Series begun 2026</span>
+  </header>
+
+  <section class="mast">
+    <h1>Live <em>Matter</em></h1>
+    <p class="statement">Artworks that keep moving on their own and answer to what is around them: your touch, the sound of the room, the way you move, strangers editing on the other side of the world, the wind from the Sun, the air over a distant city, the swell off southern Africa. <span>Each one runs live in your browser and never plays the same way twice.</span></p>
+  </section>
+
+  <div class="count mono"><span>Works</span><span>06</span></div>
+
+  <ol class="works">
+    <li class="work">
+      <a href="retroflection/">
+        <span class="no mono">06 &middot; 2026</span>
+        <div class="frame"><img src="retroflection/thumb.jpg" alt="A folding wave of countless small blue water drops in dark water, loose drops drifting above it" width="960" height="640" loading="lazy"></div>
+        <h2>Retroflection</h2>
+        <p>A week of the Agulhas Current, where the Indian Ocean races down Africa&rsquo;s coast and turns back on itself, replayed a day every ten minutes. You drift through folded layers of water drops that collide and cling: the swell lifts them, its period rolls them into curls, the wind tears drops loose, and the current sets the pace.</p>
+        <ul class="inputs"><li class="data">Live ocean forecast</li><li>Touch</li></ul>
+        <span class="enter">Enter work <i aria-hidden="true">&rarr;</i></span>
+      </a>
+    </li>
+    <li class="work">
+      <a href="fault/">
+        <span class="no mono">05 &middot; 2026</span>
+        <div class="frame"><img src="fault/thumb.jpg" alt="Layers of glowing embers in depth, crossed by a molten fault line and an expanding ring of light" width="960" height="640" loading="lazy"></div>
+        <h2>Fault</h2>
+        <p>Every earthquake on Earth, as it happens, tearing through a layered body of molten light. Faults break at their real size and depth, shock fronts travel through crust and mantle and echo off the floor, and the floor itself breathes with the energy the planet released in the last hour.</p>
+        <ul class="inputs"><li class="data">Live earthquakes</li><li>Touch</li></ul>
+        <span class="enter">Enter work <i aria-hidden="true">&rarr;</i></span>
+      </a>
+    </li>
+    <li class="work">
+      <a href="presence/">
+        <span class="no mono">04 &middot; 2026</span>
+        <div class="frame"><img src="presence/thumb.jpg" alt="Plumes of pale smoke rising from a dark floor and leaning in the wind, lit from above" width="960" height="640" loading="lazy"></div>
+        <h2>Presence</h2>
+        <p>The air over a place on Earth, right now, as a room of smoke you can step into. The wind at four heights shears it into sliding layers, the temperature decides whether plumes climb or spread into sheets, and day or night sets the light. Where you move, warm air rises through it.</p>
+        <ul class="inputs"><li class="data">Live wind and temperature</li><li>Camera, movement only</li><li>Touch</li></ul>
+        <span class="enter">Enter work <i aria-hidden="true">&rarr;</i></span>
+      </a>
+    </li>
+    <li class="work">
+      <a href="solar-breath/">
+        <span class="no mono">03 &middot; 2026</span>
+        <div class="frame"><img src="solar-breath/thumb.jpg" alt="Folded green aurora curtains above a dark mirror and their reflection" width="960" height="640" loading="lazy"></div>
+        <h2>Solar Breath</h2>
+        <p>Folded curtains of aurora drifting above a dark mirror, driven by the solar wind measured a million and a half kilometres from Earth. Storms lift and brighten them, and the strongest bring red to their crowns.</p>
+        <ul class="inputs"><li class="data">Live solar wind</li><li>Touch</li></ul>
+        <span class="enter">Enter work <i aria-hidden="true">&rarr;</i></span>
+      </a>
+    </li>
+    <li class="work">
+      <a href="tide-of-edits/">
+        <span class="no mono">02 &middot; 2026</span>
+        <div class="frame"><img src="tide-of-edits/thumb.jpg" alt="A milky crown splash rising from a sea of glossy magenta paint, with ripples and a falling drop" width="960" height="640" loading="lazy"></div>
+        <h2>Tide of Edits</h2>
+        <p>Every edit made to any Wikipedia, as it happens, falling as a drop into a sea of glossy, translucent paint. Each drop rings the surface and leaves its pigment; the largest throw up crowns and jets that pinch off into droplets, each splash different from the last.</p>
+        <ul class="inputs"><li class="data">Live Wikipedia edits</li><li>Touch</li></ul>
+        <span class="enter">Enter work <i aria-hidden="true">&rarr;</i></span>
+      </a>
+    </li>
+    <li class="work">
+      <a href="aphelion-drift/">
+        <span class="no mono">01 &middot; 2026</span>
+        <div class="frame"><img src="aphelion-drift/thumb.jpg" alt="A spiral disc of violet, cyan and gold points of light with dark dust lanes around a dark centre" width="960" height="640" loading="lazy"></div>
+        <h2>Aphelion Drift</h2>
+        <p>A disc of light orbiting a dark centre as gravity dictates, seen from a camera that drifts through it. It listens to the room: your voice's pitch lights a ring at the orbit that matches it, held notes wind spiral arms, sound kindles young stars, and unseen passing masses pull tidal bridges from the rim.</p>
+        <ul class="inputs"><li>Microphone</li><li>Touch</li><li>Music file</li></ul>
+        <span class="enter">Enter work <i aria-hidden="true">&rarr;</i></span>
+      </a>
+    </li>
+  </ol>
+
+  <section class="notes" aria-label="Visitor notes">
+    <div>
+      <h3>How to see them</h3>
+      <p>Best full screen on a large display in a dim room. They run on phones too. Each work needs a browser with WebGL 2, which every current browser has.</p>
+    </div>
+    <div>
+      <h3>Sound, camera and data</h3>
+      <p>Microphone and camera are analysed inside your browser and never recorded, shown or sent anywhere; Presence only ever sees movement. The data works connect your browser directly to public streams from Wikimedia, NOAA, USGS and Open-Meteo. Those services receive your IP address when a work loads; details are in the <a href="../../privacy.html">privacy notice</a>.</p>
+    </div>
+    <div>
+      <h3>Made with</h3>
+      <p>Conceived and directed by Valentina Contini, coded together with Claude, an AI model by Anthropic. Physical simulations in WebGL that run entirely in your browser: no libraries, and nothing generated by AI while you watch. Live data from Wikimedia EventStreams, the NOAA Space Weather Prediction Center, the USGS Earthquake Hazards Program and <a href="https://open-meteo.com/">Open-Meteo</a> (weather and marine data, CC BY 4.0).</p>
+    </div>
+  </section>
+
+  <footer class="mono">
+    <span>&copy; 2026 Valentina Contini</span>
+    <nav aria-label="Site">
+      <a href="../../index.html">Home</a>
+      <a href="../../ct-lab/index.html">CT LAB</a>
+      <a href="../../imprint.html">Imprint</a>
+      <a href="../../privacy.html">Privacy</a>
+    </nav>
+  </footer>
+</div>
+</body>
+</html>
