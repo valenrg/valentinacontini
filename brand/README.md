@@ -53,11 +53,13 @@ Two independent settings decide every colour:
 
 **Corners, borders, shadows.** Every corner is `radius-none`. Separate with 1px hairlines (`line-paper`, `line-ink`), not shadows. No uniformly rounded cards, no soft shadows, no generic dashboard layouts, no fake metric tiles.
 
-**Motion.** Interactive shifts take `duration-fast` to `duration-visual` with `easing-default`: tile inversion and the 5px arrow shift at `duration-default`, buttons at `duration-fast`, the project image scale at `duration-visual`. Scroll reveal, if used, is `duration-reveal`. Honor `prefers-reduced-motion`; never hide essential content in animation.
+**Small screens.** Display headings never decide the column width. A grid that holds a heading uses `minmax(0, 1fr)`, never plain `1fr` (which is `minmax(auto, 1fr)` and grows to the longest word). Headings set `overflow-wrap: break-word`, not `anywhere`, which breaks words that fit. Every display heading gets a mobile `clamp()` size chosen so the longest word in it fits at 320px (for example `clamp(1.9rem, 9.4vw, 5.5rem)`). When a grid has an odd number of cells on mobile, the last cell spans the full row and every cell keeps its rules: a bordered strip never ends on a cell with no lines (the CT LAB method strip is the reference).
+
+**Motion.** Interactive shifts take `duration-fast` to `duration-visual` with `easing-default`: tile inversion and the 5px arrow shift at `duration-default`, buttons at `duration-fast`, the project image scale at `duration-visual`. Scroll reveal, if used, is `duration-reveal`. Revealed text is never near-invisible at the start: the hero and any text above the fold show at full opacity and slide in by a few pixels at most; other sections fade from no less than 0.6 opacity. A fade from zero reads as a broken page, not an animation. Honor `prefers-reduced-motion`; never hide essential content in animation.
 
 **States.** Hover and `:focus-visible` / `:focus-within` give the same feedback, so hover is never the only way to find an action. Focus ring: 3px solid in the surface's accent, offset 4px. A selected control needs more than hover: use `aria-pressed` or a native state, filled with the accent and `on-accent-paper` or `on-accent-ink` text. Tiles invert to the opposite surface on hover and focus, recolouring every label; a paper tile that inverts to ink takes `accent-ink-inverse` (CT LAB's hover magenta).
 
-**Imagery.** Real project evidence only. Project visuals may scale slightly on hover (`duration-visual`).
+**Imagery.** Real project evidence only. Project visuals may scale slightly on hover (`duration-visual`). A decorative corner glyph on a tile (such as the rabbit-hole arrow) must still read on its surface: `purple` at about 55% opacity on `paper`, with the lighter `lavender` reserved for hover.
 
 ## Iconography and logo
 

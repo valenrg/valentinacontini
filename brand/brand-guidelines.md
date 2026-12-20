@@ -60,6 +60,8 @@ The common character is editorial technofuturism: direct, curious, technically g
 - **Verified:** max shell `1500px`; horizontal gutter `clamp(20px, 4vw, 64px)`; responsive navigation at roughly `900px`; tighter mobile rules around `560px` and `360px`.
 - **Verified:** strong section changes (paper / ink / lavender / purple), split editorial compositions, asymmetrical image-led project layouts, sharp corners, hairline borders and strong alignment.
 - **Normalized proposal:** a 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96 / 128px spacing ramp. This is a convenience for *new* projects, not a statement that old CSS uniformly uses it.
+- **Rule:** grids holding headings use `minmax(0, 1fr)`; headings use `overflow-wrap: break-word` and a mobile `clamp()` size sized to the longest word at 320px. An odd last cell in a bordered mobile grid spans the full row and keeps its rules.
+- **Rule:** large inline text links (an email address set as a display line, say) take `padding-bottom` in `em` (about .22em) and a line height of at least 1.2, so the underline clears descenders such as the @.
 - **Avoid:** uniformly rounded UI cards, soft shadows everywhere, generic dashboard layouts, decorative gradients, and inconsistent padding.
 
 ## 4 / Components and behavior
@@ -103,6 +105,7 @@ The three share the same typography, grid, crisp geometry, focus principles, and
 - Normal text contrast >= 4.5:1; large text >= 3:1; meaningful control boundaries and focus indicators >= 3:1 where applicable.
 - Touch targets should be comfortably 44x44 CSS pixels where possible; exceptions need case-by-case review.
 - Native HTML first; semantic headings, skip links on long sites, accessible navigation, keyboard-accessible dialogs and no keyboard traps.
+- Reveal animations never start from near-zero contrast: above-the-fold text is fully visible from the first frame; other content fades from no less than 0.6 opacity.
 - Hover is enhancement, not the sole way to discover an action. Use `:focus-visible`/`:focus-within` for equivalent feedback.
 - Prefer short line lengths for body copy. Test mobile at 320px, 390px, 768px and desktop, plus zoom and reduced motion.
 
