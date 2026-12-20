@@ -394,7 +394,7 @@ main { overflow: clip; }
 .contact { background: var(--purple); color: var(--white); padding: 130px 0 80px; }
 .contact h2 { font: 700 clamp(4rem, 8.2vw, 9rem)/.9 var(--display); letter-spacing: -.05em; max-width: 1000px; margin: 20px 0 34px; }
 .contact p { max-width: 760px; font-size: clamp(1.1rem, 1.55vw, 1.45rem); }
-.contact-email { display: inline-block; margin-top: 42px; font: 700 clamp(1.65rem, 3.5vw, 4rem)/1 var(--display); border-bottom: 2px solid rgba(255,255,255,.65); padding-bottom: 6px; }
+.contact-email { display: inline-block; margin-top: 42px; font: 700 clamp(1.65rem, 3.5vw, 4rem)/1 var(--display); border-bottom: 2px solid rgba(255,255,255,.65); padding-bottom: .22em; line-height: 1.2; }
 .contact-small { margin-top: 28px; font-size: .9rem; opacity: .8; }
 .site-footer { margin-top: 100px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.38); display: flex; justify-content: space-between; gap: 30px; font-size: .77rem; }
 .footer-links { display: flex; gap: 18px; }
@@ -454,9 +454,9 @@ main { overflow: clip; }
 .research-heading p { margin: 0 0 12px; max-width: 520px; color: #615a66; font-size: 1.05rem; }
 .rabbit-grid { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 68px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .rabbit-card { min-height: 410px; padding: clamp(28px, 3vw, 48px); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; position: relative; overflow: hidden; transition: background .22s ease, color .22s ease; }
-.rabbit-card::after { content: "↘︎"; position: absolute; right: 26px; top: 22px; font: 700 clamp(2.4rem, 4vw, 5rem)/1 Arial, Helvetica, sans-serif; color: var(--lavender); transition: transform .22s ease, color .22s ease; }
+.rabbit-card::after { content: "↘︎"; position: absolute; right: 26px; top: 22px; font: 700 clamp(2.4rem, 4vw, 5rem)/1 Arial, Helvetica, sans-serif; color: var(--purple); opacity: .55; transition: transform .22s ease, color .22s ease; }
 .rabbit-card:hover { background: var(--ink); color: var(--white); }
-.rabbit-card:hover::after { color: var(--purple); transform: translate(4px, 4px); }
+.rabbit-card:hover::after { color: #cfaff4; opacity: 1; transform: translate(4px, 4px); }
 .rabbit-card:hover .rabbit-type, .rabbit-card:hover p { color: #d4ccd9; }
 .rabbit-num { color: var(--purple); font: 700 .72rem var(--display); letter-spacing: .16em; }
 .rabbit-type { margin-top: 48px; color: #756c7b; font: 700 .68rem var(--display); letter-spacing: .14em; text-transform: uppercase; }
@@ -1330,3 +1330,8 @@ h1, h2, h3 { overflow-wrap: break-word; }
 @media (max-width: 360px) {
   .future-feature h3 { font-size: 1.75rem; }
 }
+
+/* Homepage polish */
+/* Hero text is readable from the first frame; only a small upward slide remains. */
+.hero [data-reveal] { opacity: 1; transform: translateY(10px); transition: transform .6s ease; }
+.hero [data-reveal].visible { transform: none; }
