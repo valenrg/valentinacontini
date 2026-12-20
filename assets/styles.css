@@ -1296,3 +1296,20 @@ body { overflow-x: hidden; }
     transition: none;
   }
 }
+
+/* Live Matter side quest (second row in .side-quest-home) */
+.side-quest-home-grid.sq-live { grid-template-columns: minmax(420px,1.22fr) minmax(0,.78fr); margin-top: clamp(64px,8vw,110px); padding-top: clamp(64px,8vw,110px); border-top: 1px solid var(--line); }
+.sq-live .side-quest-home-copy { order: 2; }
+.live-mini { display: block; max-width: 760px; background: #0F0E11; border: 1px solid rgba(23,20,27,.4); box-shadow: 14px 14px 0 rgba(60,22,109,.18); transition: transform .2s ease, box-shadow .2s ease; }
+.live-mini:hover { transform: translate(-3px,-3px); box-shadow: 19px 19px 0 rgba(60,22,109,.22); }
+.live-mini img { display: block; width: 100%; height: auto; }
+.live-mini-cap { display: block; padding: 12px 16px; color: #c8bdcf; font: 700 .66rem var(--display); letter-spacing: .12em; }
+@media (max-width: 900px) {
+  .side-quest-home-grid.sq-live { grid-template-columns: 1fr; }
+  .sq-live .side-quest-home-copy { order: 0; }
+  .live-mini { max-width: 760px; }
+}
+@media (max-width: 560px) {
+  .live-mini { box-shadow: 8px 8px 0 rgba(60,22,109,.18); }
+  .live-mini:hover { transform: none; box-shadow: 8px 8px 0 rgba(60,22,109,.18); }
+}
