@@ -61,7 +61,7 @@ Two independent settings decide every colour:
 
 ## Iconography and logo
 
-There is no logo file and no icon set. The identity is the text wordmark: "Valentina Contini" in the `wordmark` style, uppercase. Do not draw a mark. Text actions are set uppercase by style and carry a plain arrow glyph (→, or ↗ for external) set in the text; no icon font, no emoji.
+There is no logo file and no icon set. The identity is the text wordmark: "Valentina Contini" in the `wordmark` style, uppercase. Do not draw a mark. Text actions are set uppercase by style and carry a plain arrow glyph (→) set in the text. The external arrow is not a font character: `↗` falls back to another font, or to a colour emoji on iOS. It is one drawn mark, `.vc-arrow-ext` (a masked 16×16 arrow in `currentColor`, stroke 2.1, sized .82em), which `.vc-link-arrow[target="_blank"]` applies itself. No icon font, no emoji, never the `↗` character.
 
 ## Accessibility
 

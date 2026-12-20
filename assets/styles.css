@@ -1313,3 +1313,8 @@ body { overflow-x: hidden; }
   .live-mini { box-shadow: 8px 8px 0 rgba(60,22,109,.18); }
   .live-mini:hover { transform: none; box-shadow: 8px 8px 0 rgba(60,22,109,.18); }
 }
+
+/* External-link arrow: a drawn mark (not a font glyph), so it renders identically everywhere and never turns into an emoji ↗ on iOS. Follows currentColor and font-size. */
+.arrow-ext { display: inline-block; flex: none; width: .82em; height: .82em; vertical-align: -.03em; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='square'%3E%3Cpath d='M3 13L13 3M5.2 3H13v7.8'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='square'%3E%3Cpath d='M3 13L13 3M5.2 3H13v7.8'/%3E%3C/svg%3E") center / contain no-repeat; transition: transform .2s ease; }
+.link-arrow:is(:hover, :focus-visible) .arrow-ext { transform: translate(3.5px, -3.5px); }
+@media (prefers-reduced-motion: reduce) { .arrow-ext { transition: none; } }
