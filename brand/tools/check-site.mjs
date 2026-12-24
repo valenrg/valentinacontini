@@ -68,7 +68,12 @@ const measure = async ({ phone, tapMin, tapHouse, rootSel }) => {
 
   // clipped text, words cut in two, contrast (walk every text node; scroll so each is on screen once)
   const texts = [], tw = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT); let n;
-  while ((n = tw.nextNode())) { const e = n.parentElement; if (!n.data.trim() || !e || e.closest("svg,script,style,noscript,option,[aria-hidden=true]") || !shown(e)) continue; texts.push([n, e]); }
+  while ((n = tw.nextNode())) { const e = n.parentElement; if (!n.data.trim() || !e || e.closest("svg,script,style,noscript,option,[aria-hidden=true]")) continue;
+    if (!shown(e)) { // a column crushed to nothing still shows its text, one letter per line
+      const g = document.createRange(); g.selectNodeContents(n); const q = [...g.getClientRects()].filter((r) => r.width > 1);
+      if (e.getBoundingClientRect().width <= 1 && n.data.trim().length > 3 && new Set(q.map((r) => Math.round(r.top))).size > 2 && e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && !chain(e).some((p) => /hidden|clip/.test(cs(p).overflowX) && p !== document.body && p.clientWidth <= 1)) add("crushed text", e, n.data, "its column has no width, so it stands one letter per line");
+      continue; }
+    texts.push([n, e]); }
   for (const [n, e] of texts) {
     const r = document.createRange(); r.selectNodeContents(n); const R = [...r.getClientRects()].filter((q) => q.width > 1); if (!R.length) continue;
     const L = Math.min(...R.map((q) => q.left)), Rt = Math.max(...R.map((q) => q.right)), B = Math.max(...R.map((q) => q.bottom)), fs = parseFloat(cs(e).fontSize);
@@ -131,7 +136,7 @@ await browser.close(); server.close();
 
 // ---- report
 const list = [...found.values()], fresh = list.filter((f) => !accepted.has(f.key)), gone = [...accepted].filter((k) => !found.has(k));
-const titles = { "sideways scroll": "Pages that scroll sideways", clipped: "Text that is cut off", "broken word": "Words broken in two", contrast: "Text that is hard to read (contrast)", "tap target": "Targets too small and too close to tap", colour: "Colours outside the design system", "small control": "Controls lower than your 44px rule" };
+const titles = { "crushed text": "Text crushed into a column with no width", "sideways scroll": "Pages that scroll sideways", clipped: "Text that is cut off", "broken word": "Words broken in two", contrast: "Text that is hard to read (contrast)", "tap target": "Targets too small and too close to tap", colour: "Colours outside the design system", "small control": "Controls lower than your 44px rule" };
 const section = (items) => Object.keys(titles).map((c) => { const xs = items.filter((f) => f.check === c); if (!xs.length) return ""; const g = new Map();
   for (const f of xs) { const k = c === "colour" ? f.colour : f.sel + "|" + f.text + "|" + (c === "clipped" ? "" : f.detail); if (!g.has(k)) g.set(k, { ...f, pages: new Set(), roles: new Set(), w: new Set() }); const h = g.get(k); h.pages.add(f.page); h.roles.add(f.role); f.widths.forEach((w) => h.w.add(w)); }
   const esc = (s) => s.replace(/\|/g, "\\|").replace(/[<>]/g, ""), pg = (s) => { const a = [...s]; return a.length > 3 ? `${a.slice(0, 2).join(", ")} and ${a.length - 2} more` : a.join(", "); };
