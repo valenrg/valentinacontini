@@ -58,12 +58,12 @@
 .collision-hero .eyebrow { color: #caa9f7; }
 .collision-hero h1 { font: 700 clamp(4.7rem, 10vw, 10.8rem)/.86 var(--display); letter-spacing: -.055em; margin: 25px 0 34px; }
 .collision-hero h1 span { color: #b86cff; }
-.collision-lead { max-width: 780px; color: #d9d3dc; font-size: clamp(1.15rem, 1.7vw, 1.55rem); }
+.collision-lead { max-width: 780px; color: var(--muted-dark); font-size: clamp(1.15rem, 1.7vw, 1.55rem); }
 .collision-principle { margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; font: 700 .72rem var(--display); letter-spacing: .15em; color: #bdb5c2; }
 .collision-principle b { color: #b86cff; font-size: 1rem; }
 .collision-note { border-top: 1px solid rgba(255,255,255,.3); padding-top: 22px; max-width: 420px; }
 .collision-note strong { font: 700 .72rem var(--display); letter-spacing: .18em; color: #caa9f7; }
-.collision-note p { color: #cfc7d3; font-size: .98rem; }
+.collision-note p { color: var(--muted-dark); font-size: .98rem; }
 
 .collision-workbench { padding: 120px 0 110px; }
 .lab-head { display: flex; justify-content: space-between; gap: 32px; align-items: end; }
@@ -75,7 +75,7 @@
 .lab-button-secondary:hover:not(:disabled) { background: var(--ink); color: var(--white); }
 .lab-button-primary { background: var(--purple); border-color: var(--purple); color: var(--white); min-width: 190px; }
 .lab-button-primary:hover:not(:disabled) { background: var(--purple-deep); border-color: var(--purple-deep); }
-.selection-help { margin: 48px 0 22px; color: #665e69; max-width: 700px; }
+.selection-help { margin: 48px 0 22px; color: var(--muted-light); max-width: 700px; }
 
 .tech-grid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .tech-chip { appearance: none; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-height: 150px; padding: 22px; background: transparent; color: var(--ink); text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; transition: background .18s ease, color .18s ease; }
@@ -97,7 +97,7 @@
 .output-empty[hidden], .output-content[hidden] { display: none !important; }
 .output-empty span { font: 700 .72rem var(--display); letter-spacing: .18em; color: #caa9f7; }
 .output-empty h2 { margin: 24px 0 12px; font: 700 clamp(3.3rem, 8vw, 8rem)/.9 var(--display); letter-spacing: -.05em; }
-.output-empty p { color: #cfc8d3; font-size: 1.05rem; }
+.output-empty p { color: var(--muted-dark); font-size: 1.05rem; }
 .output-topline { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
 .confidence-tag { border: 1px solid rgba(255,255,255,.25); padding: 7px 9px; font: 700 .64rem var(--display); letter-spacing: .14em; color: #d9c7ed; }
 .output-content > h2 { max-width: 1200px; font: 700 clamp(3.5rem, 7.8vw, 8.8rem)/.87 var(--display); letter-spacing: -.055em; margin: 30px 0 28px; }
@@ -112,7 +112,7 @@
 .output-card-dark { background: #121014; }
 .output-card-accent { background: var(--purple); }
 .card-num { color: #caa9f7; font: 700 .7rem var(--display); letter-spacing: .18em; }
-.output-card-accent .card-num { color: #eadbff; }
+.output-card-accent .card-num { color: var(--lavender); }
 .output-card h3 { font: 700 clamp(1.8rem,3vw,3.4rem)/.98 var(--display); letter-spacing: -.035em; margin: 28px 0 20px; max-width: 540px; }
 .output-card p, .output-card li { color: #d8d1db; }
 .output-card-accent p { color: var(--white); }
@@ -165,7 +165,7 @@
 .method-check-grid article { min-height: 300px; padding: clamp(24px,3vw,40px); border-right: 1px solid #cbbfd5; border-bottom: 1px solid #cbbfd5; }
 .method-check-grid article > span { color: var(--purple); font: 700 .67rem var(--display); letter-spacing: .16em; }
 .method-check-grid h3 { font: 700 clamp(1.8rem,2.6vw,3rem)/1 var(--display); margin: 30px 0 18px; letter-spacing: -.03em; }
-.method-footnote { margin: 28px 0 0; max-width: 900px; color: #5f5664; }
+.method-footnote { margin: 28px 0 0; max-width: 900px; color: var(--muted-light); }
 
 @media (max-width: 1100px) {
   .tech-grid { grid-template-columns: repeat(3, 1fr); }
