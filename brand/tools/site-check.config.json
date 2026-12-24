@@ -10,5 +10,13 @@
     { "name": "project dialog", "pages": "ct-lab/", "click": ".project-link" },
     { "name": "field file dialog", "pages": "ct-lab/", "click": "[data-field-id]" }
   ],
-  "allowColours": {}
+  "allowColours": {
+    "#4F4755": "CT LAB: darker reading text",
+    "#514859": "CT LAB: darker reading text",
+    "#42364E": "CT LAB: AURA quote",
+    "#0F0D12": "Near-black behind Bionics covers",
+    "#100E12": "Near-black behind the Collision Lab card",
+    "#0F0E11": "Near-black behind the Live Matter card",
+    "#211B25": "Near-black behind the Playing the Future image"
+  }
 }
