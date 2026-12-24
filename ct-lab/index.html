@@ -473,6 +473,7 @@ h1,h2,h3{overflow-wrap:break-word}
    <article class="note"><div class="note-key">N·02 / In progress</div><h3>Living Canvas</h3><p>Before the Apfelschorle, two hands could push and stretch a digital membrane. Now I'm rebuilding it from the notes that survived.</p><button type="button" data-field-id="07">OPEN FIELD FILE <span class="arrow-ext" aria-hidden="true"></span></button></article>
    <article class="note"><div class="note-key">N·03 / Ordered</div><h3>Brain KPI™</h3><p>It works in the browser, on made-up data. Next, it has to fit on a tiny screen that hasn't arrived yet.</p><button type="button" data-field-id="08">OPEN FIELD FILE <span class="arrow-ext" aria-hidden="true"></span></button></article>
    <article class="note"><div class="note-key">N·04 / Ordered</div><h3>Microduck Lab</h3><p>Hardware ordered. Early investigations can focus on development tools and simulation; physical results must wait until the robot is in hand.</p><button type="button" data-field-id="05">OPEN FIELD FILE <span class="arrow-ext" aria-hidden="true"></span></button></article>
+   <article class="note"><div class="note-key">N·05 / In progress</div><h3>IDLY / Art Critic 3000™</h3><p>It has a body, a personality and forty excuses. So far, only in the browser.</p><button type="button" data-field-id="04">OPEN FIELD FILE <span class="arrow-ext" aria-hidden="true"></span></button></article>
   </div>
   
  </div>
@@ -653,6 +654,14 @@ const documentedFieldFiles = {
   intent:'Use Microduck to explore embodied control, learned motion and what does or does not transfer from simulation to a real robot.',
   record:'The Microduck hardware has been ordered. The experimental direction is established, but no results from the physical robot have been documented. Simulation and development tools are potential starting points, not completed experiments.',
   next:'Identify the supported development workflow, define a repeatable motion test and document actual sim-to-real results after the hardware is available.'
+ },
+ '04':{
+  index:'005',status:'IN PROGRESS',heading:'IDLY / ART CRITIC 3000™',
+  description:'Field File for a robot art critic; a browser version exists, the physical robot has not been programmed yet.',
+  lead:"A small robot whose body reacts to art before it has an explanation. Then it makes one up.",
+  intent:"When does movement start to look intentional? IDLY reacts by reflex, gets caught and defends itself. I want to find out if the excuse is what makes the reflex look like a decision.",
+  record:"There's a version in the browser, coded together with Claude. It measures five things in a picture: light, color, busyness, emptiness and symmetry. Whatever stands out most triggers a reflex, from flinching to dancing. If nothing stands out, it falls asleep. Each reflex comes with five prewritten excuses. Ask too often and it turns its back on you. It only makes moves Cozmo's documented motors allow, so to look at you, it has to turn its whole body. Nothing has run on the real Cozmo yet.",
+  next:"Get the real Cozmo to make one head movement. Then film all eight reflexes in front of real art, including the moment it gets caught."
  }
 };
 const dialog = document.getElementById('projectDialog');
