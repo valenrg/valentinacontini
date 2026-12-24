@@ -1,0 +1,72 @@
+<!-- @dsCard group="Agent" height=2300 width=960 subtitle="Agent messages rendered through the catalog: an approval gate, then form parts. Buttons show the event the host would send." -->
+<style>html,body{margin:0}.log{margin:0;padding:24px 32px;border-top:1px solid var(--vc-line)}.log h4{margin:0 0 12px;font:700 .69rem/1.3 var(--font-display);letter-spacing:.15em;text-transform:uppercase;color:var(--vc-accent)}.log pre{margin:0;font:400 .78rem/1.5 var(--font-mono);color:var(--vc-fg-muted);white-space:pre-wrap;overflow-wrap:anywhere}</style>
+<div id="mount"></div>
+<div id="mount2"></div>
+<section data-surface="paper" class="log"><h4>Event sent to the agent</h4><pre id="log">Nothing yet. The host sends an event only after a button is pressed.</pre></section>
+<script src="../../a2ui/renderer.js"></script>
+<script>
+(function () {
+  var V = window.VCA2UI, S = "demo", store = V.createStore();
+  function m(op, body) { var o = { version: "1.0" }; o[op] = body; store.apply(o); }
+  m("createSurface", { surfaceId: S, catalogId: V.CATALOG_ID });
+  m("updateDataModel", { surfaceId: S, path: "/draftId", value: "summary-07" });
+  m("updateComponents", { surfaceId: S, components: [
+    { id: "root", component: "Section", surface: "paper", children: ["head", "plan", "tools", "gate"] },
+    { id: "head", component: "Stack", gap: "space-3", children: ["kicker", "task", "state"] },
+    { id: "kicker", component: "Text", variant: "eyebrow", text: "Agent draft / research" },
+    { id: "task", component: "Text", variant: "heading", text: "Summarise six sources on physical AI." },
+    { id: "state", component: "AgentState", state: "waiting" },
+    { id: "plan", component: "AgentPlan", children: ["s1", "s2", "s3"] },
+    { id: "s1", component: "PlanStep", number: "01", title: "Read the sources", note: "Six papers, saved with links.", state: "done" },
+    { id: "s2", component: "PlanStep", number: "02", title: "Draft the summary", note: "Marked as an agent draft.", state: "done" },
+    { id: "s3", component: "PlanStep", number: "03", title: "Ask before it goes up", note: "A summary is public once added.", state: "waiting", current: true },
+    { id: "tools", component: "Stack", children: ["t1"] },
+    { id: "t1", component: "ToolCall", name: "search_papers", state: "done", args: "query: \"physical ai\"\nlimit: 20", result: "20 papers found, 6 relevant." },
+    { id: "gate", component: "ApprovalGate", action: "Add the summary to the research page", reaches: "Anyone who opens the research page.", reversible: false, undoNote: "Cannot be undone once indexed. Removing the page is possible.", draftNote: "Sections 2 and 4 were written by the agent.", approveLabel: "Add summary", approve: { event: { name: "approve_publish", context: { draft: { "@path": "/draftId" } } } }, decline: { event: { name: "decline_publish" } } }
+  ] });
+
+  function onEvent(ev) {
+    document.getElementById("log").textContent = JSON.stringify(ev, null, 2);
+    /* Demo only: the agent's reply to the event, as it would arrive over the transport. */
+    if (ev.name === "approve_publish") {
+      m("updateComponents", { surfaceId: S, components: [
+        { id: "root", component: "Section", surface: "paper", children: ["head", "plan", "tools", "outcome"] },
+        { id: "state", component: "AgentState", state: "done" },
+        { id: "s3", component: "PlanStep", number: "03", title: "Ask before it goes up", note: "Approved by you.", state: "done" },
+        { id: "tools", component: "Stack", children: ["t1", "t2"] },
+        { id: "t2", component: "ToolCall", name: "publish_summary", state: "done", args: "draft: summary-07", result: "Summary added to the research page." },
+        { id: "outcome", component: "Text", variant: "body", text: "Added. You can remove it from the research page at any time." }
+      ] });
+    } else if (ev.name === "decline_publish") {
+      m("updateComponents", { surfaceId: S, components: [
+        { id: "root", component: "Section", surface: "paper", children: ["head", "plan", "tools", "outcome"] },
+        { id: "state", component: "AgentState", state: "stopped" },
+        { id: "s3", component: "PlanStep", number: "03", title: "Ask before it goes up", note: "Not approved. Nothing was published.", state: "stopped" },
+        { id: "outcome", component: "Text", variant: "body", text: "Nothing was published. The draft is still here." }
+      ] });
+    }
+  }
+
+  /* Second surface: form parts an agent can ask for. Values bind to the data model; Send choices reports them. */
+  var F = "form", store2 = V.createStore();
+  function m2(op, body) { var o = { version: "1.0" }; o[op] = body; store2.apply(o); }
+  m2("createSurface", { surfaceId: F, catalogId: V.CATALOG_ID });
+  m2("updateDataModel", { surfaceId: F, path: "/", value: { pair: "wr", views: ["c"], date: "" } });
+  m2("updateComponents", { surfaceId: F, components: [
+    { id: "root", component: "Section", surface: "paper", children: ["fh", "grid", "tabs", "tbl", "note", "send"] },
+    { id: "fh", component: "Text", variant: "eyebrow", text: "Agent form / compare" },
+    { id: "grid", component: "Stack", gap: "space-5", children: ["sel", "cb", "cal"] },
+    { id: "sel", component: "Select", label: "Technology pair", value: { "@path": "/pair" }, hint: "Pick the two fields to compare.", options: [{ label: "Physical AI × Synthetic biology", value: "ps" }, { label: "Wearables × Robotics", value: "wr" }, { label: "Interfaces × Wearables", value: "iw" }] },
+    { id: "cb", component: "Choice", label: "Show", variant: "multipleSelection", value: { "@path": "/views" }, options: [{ label: "Concepts", value: "c" }, { label: "Experiments", value: "e" }, { label: "Deployed (none yet)", value: "d", disabled: true }] },
+    { id: "cal", component: "Calendar", label: "Review date", value: { "@path": "/date" } },
+    { id: "tabs", component: "Tabs", label: "Result", tabs: [{ title: "Overview", child: "t1" }, { title: "Evidence", child: "t2" }] },
+    { id: "t1", component: "Text", variant: "body", text: "The pair shares a mechanism only if the evidence tab names one." },
+    { id: "t2", component: "Text", variant: "body", text: "No evidence has been added yet. The agent will not invent any." },
+    { id: "tbl", component: "Table", caption: "Pairs / compared so far", columns: [{ key: "p", label: "Pair" }, { key: "s", label: "Status", type: "status" }, { key: "n", label: "Sources", type: "number" }], rows: [{ p: "Wearables × Robotics", s: "in-progress", n: "6" }, { p: "Interfaces × Wearables", s: "planned", n: "0" }] },
+    { id: "note", component: "Notice", title: "Saved", text: "Choices kept in this view only. Nothing was sent.", dismiss: { event: { name: "notice_closed" } } },
+    { id: "send", component: "Button", label: "Send choices", variant: "accent", action: { event: { name: "send_choices", context: { pair: { "@path": "/pair" }, views: { "@path": "/views" }, date: { "@path": "/date" } } } } }
+  ] });
+  V.mount(document.getElementById("mount2"), store2, { surfaceId: F, onEvent: function (ev) { document.getElementById("log").textContent = JSON.stringify(ev, null, 2); }, focusGate: false });
+  V.mount(document.getElementById("mount"), store, { surfaceId: S, onEvent: onEvent, focusGate: false });
+})();
+</script>

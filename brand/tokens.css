@@ -1,18 +1,20 @@
-/* Offline-safe: font-family stacks only; no font binaries or remote requests. */
 /* Valentina Contini — generated from tokens.json */
+@font-face { font-family: "Glacial Indifference"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/GlacialIndifference-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Glacial Indifference"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/GlacialIndifference-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Glacial Indifference"; font-weight: 400; font-style: italic; font-display: swap; src: url("fonts/GlacialIndifference-Italic.woff2") format("woff2"); }
 :root, [data-theme="core"] {
   --purple: #6d23c8; /* Signature purple (source `--purple`, assets/styles.css :root). Accent text, links, eyebrows and selected-control fills on `paper`, `lavender` and `white` (7.08:1 on `paper`, 5.89:1 on `lavender`). Never normal-size text on `ink` (2.36:1) — use `violet-on-dark` there. */
   --purple-deep: #3c166d; /* Deep purple (assets/styles.css :root), the core secondary purple. Fills and large display blocks; text on it: `paper` 12.63:1, `violet-on-dark` 7.26:1, `muted-dark` 8.99:1. */
   --ink: #17141b; /* Near-black ink (assets/styles.css :root). Headings and body text on `paper` (16.75:1) and `lavender` (13.93:1); the dark section ground. */
   --paper: #f7f5f2; /* Off-white paper (assets/styles.css :root). Default light canvas; text on `ink` (16.75:1) and on `purple-deep` (12.63:1). */
-  --lavender: #e7ddf4; /* Lavender (assets/styles.css :root). Softer sections, selected and hover surfaces; `ink` text 13.93:1, `purple` text 5.89:1, `muted-light` text 5.07:1. */
-  --violet-gray: #b8aac9; /* Violet-gray (assets/styles.css :root), the supporting neutral. Fills, rules and chips. As text: only on `ink` (8.36:1); on `paper` it is 2.00:1, so never text there. */
+  --lavender: #e7ddf4; /* Lavender (assets/styles.css :root). Softer sections, selected and hover surfaces; `ink` text 13.93:1, `purple` text 5.89:1, `muted-light` text 5.07:1. Small labels on `purple`: 5.89:1. */
+  --violet-gray: #b8aac9; /* Violet-gray (assets/styles.css :root), the supporting neutral. Fills, rules and chips. As text: only on `ink` (8.36:1); on `paper` it is 2.00:1, so never text there. Also the border of a button on `ink`. */
   --white: #ffffff; /* White (assets/styles.css :root). Text on `purple` fills (7.71:1) and on `lab-magenta-on-light` fills (7.92:1); Collision Lab hero text on `ink` (18.22:1). */
-  --muted-light: #615a67; /* Muted body text on light grounds (ct-lab/index.html :root): 6.09:1 on `paper`, 6.63:1 on `white`, 5.07:1 on `lavender`. */
+  --muted-light: #615a67; /* Muted body text on light grounds (ct-lab/index.html :root): 6.09:1 on `paper`, 6.63:1 on `white`, 5.07:1 on `lavender`. Not on `ink` (2.75:1), not even as a border. */
   --muted-dark: #d6cedd; /* Muted body text on dark grounds (ct-lab/index.html :root): 11.92:1 on `ink`, 8.99:1 on `purple-deep`. */
-  --violet-on-dark: #cfaff4; /* Lighter violet for links, meta and actions on `ink` and on inverted core tiles (assets/styles.css .rabbit-card:hover): 9.63:1 on `ink` (the v1 notes print 9.14:1; recomputed here), 7.26:1 on `purple-deep`. */
+  --violet-on-dark: #cfaff4; /* Lighter violet for links, meta and actions on `ink` and on inverted core tiles (assets/styles.css .rabbit-card:hover): 9.63:1 on `ink` (the v1 notes print 9.14:1; recomputed here), 7.26:1 on `purple-deep`. Not for small text on `purple` (4.07:1): use `lavender` or `white`. */
   --collision-violet: #b86cff; /* Collision Lab hero accent (collision-lab/index.html .collision-hero h1 span). Contextual, not a replacement for `purple`. Large and small text on `ink` (5.75:1); `ink` text on it also 5.75:1. */
-  --collision-eyebrow: #caa9f7; /* Collision Lab hero eyebrow on `ink` (collision-lab/index.html .collision-hero .eyebrow): 9.14:1. */
+  --collision-eyebrow: #caa9f7; /* Collision Lab hero eyebrow on `ink` (collision-lab/index.html .collision-hero .eyebrow): 9.14:1. Not for small text on `purple` (3.86:1). */
   --lab-magenta: #ff38d1; /* CT LAB magenta (ct-lab/index.html :root). Use on `ink` only: 5.85:1. `ink` text on a magenta fill is 5.85:1. Never on `paper`. */
   --lab-magenta-on-light: #9d006c; /* CT LAB darker magenta for light grounds (ct-lab/index.html :root): 7.28:1 on `paper`, 6.05:1 on `lavender`; `white` text on it 7.92:1. */
   --lab-magenta-hover: #ff93e5; /* CT LAB hover tone on `ink` (ct-lab/index.html .track:hover): 9.16:1 on `ink`. Used when a light track tile inverts to `ink`. */

@@ -1,0 +1,21 @@
+/* Maps the A2UI web Basic Catalog theme variables onto the Valentina Contini tokens.
+   Load after tokens.css. Set the expression with data-theme and the surface with data-surface on the
+   container that holds the A2UI surface. The variables below are the ones A2UI documents for the web
+   Basic Catalog: color-primary, color-on-primary, color-background, color-surface, color-on-background
+   and font-family-title. */
+:root, [data-surface="paper"], .a2ui-light {
+  --a2ui-color-primary: var(--accent-paper);
+  --a2ui-color-on-primary: var(--on-accent-paper);
+  --a2ui-color-background: var(--paper);
+  --a2ui-color-surface: var(--white);
+  --a2ui-color-on-background: var(--ink);
+  --a2ui-font-family-title: var(--font-display);
+}
+[data-surface="ink"], .a2ui-dark {
+  --a2ui-color-primary: var(--accent-ink);
+  --a2ui-color-on-primary: var(--on-accent-ink);
+  --a2ui-color-background: var(--ink);
+  --a2ui-color-surface: var(--ink);
+  --a2ui-color-on-background: var(--paper);
+  --a2ui-font-family-title: var(--font-display);
+}
