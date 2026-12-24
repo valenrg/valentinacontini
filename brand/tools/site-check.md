@@ -1,6 +1,6 @@
 # Site check
 
-Opens every page of the site in Chrome at 320, 390 and 1280px and compares it with the design system. It reports. It never changes a page.
+Opens every page of the site in Chrome at 320, 390, 900, 1024, 1280 and 1920px (phones, tablets, desktop) and compares it with the design system. It reports. It never changes a page.
 
 **It looks for:** text that is cut off, words broken in two, pages that scroll sideways, contrast below WCAG AA, tap targets that are too small, controls below the 44px rule, and colours that are not in `brand/tokens.json`. It also opens the mobile menu and one project dialog and one field file in CT LAB.
 

@@ -1,7 +1,7 @@
 {
   "about": "Settings for check-site.mjs. See site-check.md.",
   "skip": ["brand/", "side-quests/live-matter/", "side-quests/wednesday-dungeon/game.html"],
-  "widths": [320, 390, 1280],
+  "widths": [320, 390, 900, 1024, 1280, 1920],
   "phoneMaxWidth": 480,
   "tapMin": 24,
   "tapHouse": 44,
