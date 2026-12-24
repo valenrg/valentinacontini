@@ -121,6 +121,7 @@ main { overflow: clip; }
   color: var(--purple);
 }
 .eyebrow.light { color: #caa9f7; }
+#contact .eyebrow.light { color: var(--lavender); }
 .display {
   font-family: var(--display);
   letter-spacing: -.045em;
@@ -283,7 +284,7 @@ main { overflow: clip; }
 .timeline-num {
   font: 700 .68rem/1 var(--display);
   letter-spacing: .18em;
-  color: rgba(255,255,255,.68);
+  color: var(--lavender);
 }
 .timeline-phase {
   margin-top: auto;
@@ -387,7 +388,7 @@ main { overflow: clip; }
 
 .speaking { background: var(--ink); color: var(--white); padding: 100px 0; }
 .speaking-grid { display: grid; grid-template-columns: .72fr 1.28fr; gap: 70px; align-items: end; }
-.speaking h2 { font: 700 clamp(3rem, 6vw, 7rem)/.92 var(--display); letter-spacing: -.045em; margin: 0; }
+.speaking h2 { font: 700 clamp(3rem, 6vw, 5.4rem)/.92 var(--display); letter-spacing: -.045em; margin: 0; }
 .speaking p { color: #d8d2db; font-size: 1.15rem; max-width: 700px; }
 .speaking .link-arrow { color: #cfaff4; margin-right: 24px; }
 
@@ -671,6 +672,8 @@ main { overflow: clip; }
 .future-phone-pair figure { margin: 0; min-width: 0; }
 .future-phone-pair figure:nth-child(2) { transform: translateY(52px); }
 .future-feature-wide { grid-template-columns: minmax(280px, .82fr) minmax(320px, 1.18fr); }
+/* The text column stops growing with the page, so the headings do too: the longest word stays on one line. */
+@media (min-width: 951px) { .future-feature h3 { font-size: clamp(2rem, 3.8vw, 3.4rem); } }
 
 @media (max-width: 950px) {
   .future-showcase-head,
@@ -1033,7 +1036,7 @@ body { overflow-x: hidden; }
     linear-gradient(to top, rgba(109,35,200,.08) 1px, transparent 1px);
   background-size: 25% 25%;
 }
-.map-axis-y, .map-axis-x { position: absolute; font: 700 .62rem var(--display); letter-spacing: .12em; color: #706677; }
+.map-axis-y, .map-axis-x { position: absolute; font: 700 .62rem var(--display); letter-spacing: .12em; color: #615a67; }
 .map-axis-y { inset: 0 auto 0 -67px; width: 54px; display: flex; flex-direction: column; justify-content: space-between; text-align: right; }
 .map-axis-x { inset: auto 0 -34px 0; display: flex; justify-content: space-between; }
 .map-point {
@@ -1096,7 +1099,8 @@ body { overflow-x: hidden; }
 .bionics-publication h3 { font: 700 clamp(1.45rem, 1.75vw, 2.25rem)/.98 var(--display); letter-spacing: -.035em; margin: 13px 0 14px; }
 .bionics-publication p { color: #cec7d2; font-size: .94rem; line-height: 1.5; margin: 0; }
 .bionics-publication-actions { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-top: 20px; font-size: .85rem; }
-.bionics-publication-actions .link-subtle { color: #caa9f7; }
+.bionics-publication-actions .link-subtle { color: #caa9f7; opacity: .85; }
+.bionics-publication-actions .link-subtle:is(:hover, :focus-visible) { opacity: 1; }
 .bionics-piece-hero .essay-cover-large { max-height: 70vh; width: auto; justify-self: end; }
 .bionics-piece-nav { background: var(--ink); color: var(--white); border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); }
 .bionics-piece-nav-inner { min-height: 108px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
@@ -1120,15 +1124,19 @@ body { overflow-x: hidden; }
 .collision-preview-inner b { color: #b86cff; font: 700 2rem var(--display); }
 .collision-preview-inner em { flex-basis: 100%; color: #9f94a7; font: 700 .68rem var(--display); letter-spacing: .12em; font-style: normal; }
 .collision-preview-inner strong { flex-basis: 100%; margin-top: 32px; max-width: 820px; color: #caa9f7; font: 700 clamp(2.1rem,4.6vw,5.2rem)/.92 var(--display); letter-spacing: -.04em; }
-@media (max-width: 820px) {
+/* Up to 1100px the grid has one or two columns: a 10-column span would add empty columns and crush the others. */
+@media (max-width: 1100px) {
   .project.project-collision { grid-column: 1 / -1; margin-top: 20px; }
+}
+@media (max-width: 820px) {
   .collision-preview, .collision-preview-inner { min-height: 300px; }
 }
 
 /* CT LAB selected-work preview */
 .project.project-ctlab { grid-column: 1 / span 10; margin-top: 64px; }
 .ctlab-preview::after { content: "◎"; }
-@media (max-width: 820px) {
+/* Up to 1100px the grid has one or two columns: a 10-column span would add empty columns and crush the others. */
+@media (max-width: 1100px) {
   .project.project-ctlab { grid-column: 1 / -1; margin-top: 20px; }
 }
 
@@ -1148,7 +1156,7 @@ body { overflow-x: hidden; }
   align-items: center;
 }
 .side-quest-home-copy h2 {
-  font: 700 clamp(3.2rem,6vw,7rem)/.9 var(--display);
+  font: 700 clamp(3.2rem,6vw,5.4rem)/.9 var(--display);
   letter-spacing: -.045em;
   margin: 20px 0 24px;
 }
@@ -1197,7 +1205,7 @@ body { overflow-x: hidden; }
 .sidequest-origin { background:var(--ink); color:var(--white); }
 .sidequest-origin .page-copy p { color:#d8d2db; }
 .sidequest-origin .page-grid h2 { color:#fff; }
-.sidequest-note { color:#a99fb1; font-size:.9rem; margin-top:22px; }
+.sidequest-note { color:#615a67; font-size:.9rem; margin-top:22px; }
 
 @media (max-width: 900px) {
   .side-quest-home-grid { grid-template-columns:1fr; }
