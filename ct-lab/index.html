@@ -193,6 +193,9 @@ main{overflow:clip}
 .aura-section-head h3{font:700 clamp(1.45rem,2.35vw,2.3rem)/1 var(--display);letter-spacing:-.035em;text-transform:uppercase;margin:0;max-width:750px}
 .aura-prose{max-width:780px;margin:0 0 15px auto;color:#4f4755;font-size:1rem;line-height:1.65}
 .aura-prose:last-child{margin-bottom:0}
+.aura-clip{margin:0 auto 44px;max-width:560px}
+.aura-clip video{display:block;width:100%;height:auto;aspect-ratio:1;background:var(--ink)}
+.aura-clip figcaption{margin-top:12px;font-size:.92rem}
 .aura-prose.aura-turn{color:var(--ink);font:700 1.2rem/1.3 var(--display);margin-top:22px}
 .aura-mapping{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .aura-map{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px;min-width:0}
@@ -530,6 +533,10 @@ h1,h2,h3{overflow-wrap:break-word}
         <p>AURA transforms live EEG signals into ECLIPSE: a dark circular void surrounded by an evolving, organic purple corona. The artwork changes geometry, texture, luminosity and movement without claiming to read thoughts or emotions.</p>
       </div>
       <div class="aura-report-content">
+       <figure class="aura-clip">
+        <video id="auraClip" src="../assets/aura-eclipse.mp4" poster="../assets/aura-eclipse-poster.jpg" width="720" height="720" controls muted loop playsinline preload="none" aria-label="Silent video of the AURA brooch on a wooden desk. A glowing ring on its round black screen shifts between a thin, wobbly line and a thick, bright circle."></video>
+        <figcaption>The real thing, on my desk.</figcaption>
+       </figure>
        <section class="aura-report-section" aria-labelledby="aura-limit-title">
         <div class="aura-section-head"><div class="label">The hard part</div><h3 id="aura-limit-title">What I couldn't do before this</h3></div>
         <p class="aura-prose">I didn't know how to connect an EEG collar to a tiny wearable computer. I didn't know how to make art out of signals either.</p>
@@ -708,12 +715,13 @@ function openFieldFile(id,source){
  }
  fieldDialog.showModal();
  fieldDialog.scrollTop=0;
+ if(id==='00'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.getElementById('auraClip').play().catch(()=>{});
  fieldCloseButton.focus({preventScroll:true});
 }
 // Native dialog is modal; keep the focus loop predictable for keyboard users.
 fieldDialog.addEventListener('keydown',e=>{
  if(e.key!=='Tab')return;
- const items=[...fieldDialog.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])')]
+ const items=[...fieldDialog.querySelectorAll('a[href],button:not([disabled]),video[controls],[tabindex]:not([tabindex="-1"])')]
   .filter(el=>el.getClientRects().length>0);
  if(!items.length){e.preventDefault();fieldCloseButton.focus();return;}
  const first=items[0],last=items[items.length-1];
@@ -724,6 +732,7 @@ fieldDialog.addEventListener('keydown',e=>{
 fieldCloseButton.addEventListener('click',()=>fieldDialog.close());
 fieldDialog.addEventListener('click',e=>{if(e.target===fieldDialog)fieldDialog.close()});
 fieldDialog.addEventListener('close',()=>{
+ document.getElementById('auraClip').pause();
  if(fieldReturnFocus?.isConnected)fieldReturnFocus.focus({preventScroll:true});
  fieldReturnFocus=null;
 });
