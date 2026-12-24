@@ -15,7 +15,7 @@
 <style>
 :root{
  --purple:#6D23C8;--purple-deep:#3C166D;--ink:#17141B;--lab-magenta:#FF38D1;--lab-magenta-ink:#9D006C;--paper:#F7F5F2;--lavender:#E7DDF4;--violet-gray:#B8AAC9;--white:#fff;
- --muted:#615a67;--muted-dark:#d6cedd;--bright:#d4acff;--line:rgba(23,20,27,.18);--line-dark:rgba(255,255,255,.22);
+ --muted:#615a67;--muted-dark:#d6cedd;--bright:#CFAFF4;--line:rgba(23,20,27,.18);--line-dark:rgba(255,255,255,.22);
  --display:"Glacial Indifference","Avenir Next","Century Gothic","Trebuchet MS",sans-serif;
  --body:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -54,7 +54,7 @@ main{overflow:clip}
 .hero .eyebrow{color:var(--lab-magenta);margin-bottom:25px}
 .hero h1{font-size:clamp(4.8rem,9.2vw,10.5rem);line-height:.83;margin:0 0 28px;max-width:1160px}
 .hero h1 em{font-style:normal;color:var(--lab-magenta)}
-.hero-intro{max-width:670px;font-size:clamp(1.07rem,1.4vw,1.28rem);color:#e5dfea;margin:0}
+.hero-intro{max-width:670px;font-size:clamp(1.07rem,1.4vw,1.28rem);color:var(--lavender);margin:0}
 .hero-side{border-top:1px solid var(--line-dark);padding-top:25px;align-self:end}
 .hero-side .code{color:var(--bright);font:700 .65rem var(--mono);letter-spacing:.08em;margin-bottom:32px}
 .hero-side p{color:var(--muted-dark);font-size:.94rem;line-height:1.6;max-width:270px}
@@ -91,7 +91,7 @@ main{overflow:clip}
 .experiment-card{min-width:0;min-height:435px;border-right:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);padding:30px clamp(22px,3vw,42px) 32px;display:flex;flex-direction:column}
 .card-top{display:flex;justify-content:space-between;gap:14px;align-items:start;min-height:36px}
 .card-num{font:700 .67rem var(--display);letter-spacing:.15em;text-transform:uppercase;color:var(--lab-magenta)}
-.card-state{font:700 .66rem var(--display);letter-spacing:.07em;text-transform:uppercase;color:#ded5e7;text-align:right}
+.card-state{font:700 .66rem var(--display);letter-spacing:.07em;text-transform:uppercase;color:var(--muted-dark);text-align:right}
 .state-completed,.state-in-progress{color:var(--lab-magenta)}
 .card-core{margin:50px 0 20px}
 .experiment-card h3{font:700 clamp(2.0rem,3.6vw,4.0rem)/.94 var(--display);letter-spacing:-.05em;text-transform:uppercase;margin:0 0 17px;max-width:650px;overflow-wrap:break-word}
@@ -99,7 +99,7 @@ main{overflow:clip}
 .experiment-card .card-limit{font-style:italic;margin-top:14px}
 .card-bottom{margin-top:auto}
 .card-tags{display:flex;flex-wrap:wrap;gap:7px;min-height:36px;align-items:center;margin-bottom:18px}
-.card-tags span{font:700 .65rem var(--display);color:#d4cbd9;border:1px solid #655d6c;text-transform:uppercase;letter-spacing:.07em;padding:7px 9px}
+.card-tags span{font:700 .65rem var(--display);color:var(--muted-dark);border:1px solid var(--muted);text-transform:uppercase;letter-spacing:.07em;padding:7px 9px}
 .project-link{min-height:44px;border:0;border-bottom:2px solid var(--bright);padding:12px 0 11px;background:transparent;color:var(--bright);font:700 .73rem var(--display);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 .project-link span{margin-left:11px}
 .empty{display:none;padding:45px 0;color:var(--muted-dark)}
@@ -123,10 +123,10 @@ main{overflow:clip}
 .future-lane p{color:var(--muted-dark);font-size:.95rem;max-width:350px}
 .future-lane .lane-next{color:var(--bright);margin-top:33px;font:700 .67rem var(--display);letter-spacing:.12em;text-transform:uppercase}
 .method-strip{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line-dark);margin-top:80px}
-.method-strip span{border-right:1px solid var(--line-dark);padding:27px clamp(16px,1.4vw,26px) 24px;font:700 .71rem/1.5 var(--display);letter-spacing:.08em;text-transform:uppercase;color:#e5dceb;min-height:86px;display:flex;align-items:flex-start}
+.method-strip span{border-right:1px solid var(--line-dark);padding:27px clamp(16px,1.4vw,26px) 24px;font:700 .71rem/1.5 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--lavender);min-height:86px;display:flex;align-items:flex-start}
 .method-strip span:last-child{border:0}
 .hardware{background:var(--lavender);padding-block:90px}
-.hardware details{border-top:1px solid #b6a6c2;border-bottom:1px solid #b6a6c2}
+.hardware details{border-top:1px solid var(--violet-gray);border-bottom:1px solid var(--violet-gray)}
 .hardware summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:18px;align-items:center;padding:28px 0;font:700 clamp(1.4rem,3vw,2.5rem)/1 var(--display);letter-spacing:-.03em;text-transform:uppercase}
 .hardware summary::-webkit-details-marker{display:none}
 .hardware summary:after{content:"+";font-size:2rem;color:var(--purple)}
@@ -185,7 +185,7 @@ main{overflow:clip}
 .aura-report-top .eyebrow{color:var(--lab-magenta);margin:0 0 18px;font-size:.68rem}
 .aura-report-top h3{font:700 clamp(2.5rem,5.2vw,5.4rem)/.91 var(--display);text-transform:uppercase;letter-spacing:-.045em;margin:0 0 24px;max-width:850px}
 .aura-report-top h3 span{color:var(--lab-magenta)}
-.aura-report-top p{max-width:750px;color:#e6dfe9;font-size:clamp(1.04rem,1.25vw,1.18rem);margin:0}
+.aura-report-top p{max-width:750px;color:var(--lavender);font-size:clamp(1.04rem,1.25vw,1.18rem);margin:0}
 .aura-report-content{max-width:1060px;margin:0 auto}
 .aura-report-section{padding:34px 0 38px;border-top:1px solid var(--line)}
 .aura-section-head{display:grid;grid-template-columns:minmax(140px,.32fr) minmax(0,1fr);gap:28px;margin-bottom:26px}
@@ -205,16 +205,16 @@ main{overflow:clip}
 .aura-pipeline li{counter-increment:stage;padding:22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
 .aura-pipeline li:before{content:counter(stage,decimal-leading-zero);display:block;color:var(--lab-magenta-ink);font:700 .67rem var(--display);letter-spacing:.14em;margin-bottom:15px}
 .aura-pipeline strong{display:block;font:700 .88rem/1.3 var(--display);letter-spacing:.03em;text-transform:uppercase;margin-bottom:7px}
-.aura-pipeline span{display:block;color:#5d5364;font-size:.86rem;line-height:1.55}
+.aura-pipeline span{display:block;color:var(--muted);font-size:.86rem;line-height:1.55}
 .aura-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
 .aura-specs div{padding:20px 25px 20px 0;border-bottom:1px solid var(--line)}
 .aura-specs dt{font:700 .68rem var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--lab-magenta-ink);margin-bottom:7px}
 .aura-specs dd{margin:0;font-size:.93rem;color:#4f4755;line-height:1.55}
 .aura-swatches{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .aura-swatch{min-width:0}
-.aura-swatch .color{display:block;height:74px;border:1px solid #d1c6d3;margin-bottom:9px}
+.aura-swatch .color{display:block;height:74px;border:1px solid var(--muted-dark);margin-bottom:9px}
 .aura-swatch .hex{display:block;font:.7rem var(--mono);color:#4f4755;overflow-wrap:anywhere}
-.aura-swatch .color-name{display:block;font-size:.73rem;color:#5d5364}
+.aura-swatch .color-name{display:block;font-size:.73rem;color:var(--muted)}
 .aura-clarity{border-left:4px solid var(--lab-magenta-ink);background:var(--lavender);padding:22px 24px;margin:26px 0;color:#42364e;font-size:.95rem;line-height:1.6}
 .aura-clarity strong{display:block;font:700 .75rem var(--display);letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}
 .aura-next{margin-top:20px;display:grid;grid-template-columns:minmax(0,.38fr) minmax(0,1fr);gap:20px;align-items:start}
@@ -257,7 +257,7 @@ main{overflow:clip}
 .field-file-brief-head{background:var(--ink);color:var(--paper);padding:clamp(28px,5vw,62px)}
 .field-file-brief-head .eyebrow{color:var(--lab-magenta);margin-bottom:18px}
 .field-file-brief-head h3{font:700 clamp(2.5rem,5.1vw,5.4rem)/.92 var(--display);letter-spacing:-.05em;text-transform:uppercase;margin:0 0 24px;max-width:900px}
-.field-file-brief-head p{color:#e6dfe9;font-size:clamp(1.02rem,1.4vw,1.2rem);max-width:760px;margin:0}
+.field-file-brief-head p{color:var(--lavender);font-size:clamp(1.02rem,1.4vw,1.2rem);max-width:760px;margin:0}
 .field-file-brief-body{max-width:980px;margin:auto;padding:24px clamp(24px,5vw,62px)}
 .field-file-brief-body section{display:grid;grid-template-columns:minmax(140px,.3fr) minmax(0,.6fr) minmax(0,1fr);gap:clamp(12px,2vw,32px);border-top:1px solid var(--line);padding:30px 0 34px;align-items:start}
 .field-file-brief-body section[hidden]{display:none}
@@ -275,10 +275,10 @@ main{overflow:clip}
 .contact-cta .eyebrow{color:var(--lab-magenta);margin-bottom:35px}
 .contact-cta h2{font:700 clamp(3.8rem,7.8vw,9rem)/.89 var(--display);letter-spacing:-.055em;text-transform:uppercase;margin:0;max-width:900px}
 .contact-cta h2 span{color:var(--lab-magenta)}
-.contact-copy p{font-size:clamp(1.07rem,1.6vw,1.34rem);line-height:1.55;color:#e3dce7;margin:0 0 38px}
+.contact-copy p{font-size:clamp(1.07rem,1.6vw,1.34rem);line-height:1.55;color:var(--lavender);margin:0 0 38px}
 .contact-link{display:inline-flex;min-height:52px;align-items:center;gap:30px;padding:15px 0;border-bottom:2px solid var(--lab-magenta);color:var(--lab-magenta);font:700 .9rem var(--display);letter-spacing:.12em;text-transform:uppercase}
 .contact-link:hover,.contact-link:focus-visible{color:var(--paper)}
-.contact-address{display:block;margin-top:22px;color:#ddd1e2;font-size:.96rem;overflow-wrap:anywhere}
+.contact-address{display:block;margin-top:22px;color:var(--muted-dark);font-size:.96rem;overflow-wrap:anywhere}
 .footer .footer-identity{font:700 1rem var(--display);letter-spacing:.13em;text-transform:uppercase;margin:0 0 12px}
 .footer .footer-inner{align-items:center}
 @media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:38px}.contact-cta h2{font-size:clamp(3.6rem,12vw,7rem)}}
@@ -311,7 +311,7 @@ main{overflow:clip}
   border-color: var(--lab-magenta);
 }
 .track:is(:hover, :focus-within) p {
-  color: #D8D2DB;
+  color: var(--muted-dark);
 }
 /* Inverse direction for the studio's ink-colored project gallery. */
 .experiment-card:is(:hover, :focus-within) {
@@ -325,7 +325,7 @@ main{overflow:clip}
 }
 .experiment-card:is(:hover, :focus-within) .card-state:not(.state-completed):not(.state-in-progress),
 .experiment-card:is(:hover, :focus-within) p {
-  color: #625D67;
+  color: var(--muted);
 }
 .experiment-card:is(:hover, :focus-within) .card-tags span {
   color: #514857;
