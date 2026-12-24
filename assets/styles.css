@@ -1349,3 +1349,17 @@ h1, h2, h3 { overflow-wrap: break-word; }
 /* Hero text is readable from the first frame; only a small upward slide remains. */
 .hero [data-reveal] { opacity: 1; transform: translateY(10px); transition: transform .6s ease; }
 .hero [data-reveal].visible { transform: none; }
+
+/* Tap areas: small text links answer to a finger over at least 44px, without moving anything on the page. */
+:where(.link-arrow, .brand, .contact-email, .link-subtle, .footer-links a, .subsite-footer-links a, .rabbit-links a, .bionics-piece-nav a, .bionics-publication-meta a) { position: relative; }
+:is(.link-arrow, .brand, .contact-email, .link-subtle, .footer-links a, .subsite-footer-links a, .rabbit-links a, .bionics-piece-nav a, .bionics-publication-meta a)::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, 44px); transform: translateY(-50%);
+}
+a.contact-email::before { height: max(calc(100% + 6px), 48px); }
+.bionics-publication-meta h3 a { display: inline-block; }
+.bionics-publication-meta h3 a::before { height: max(calc(100% + 6px), 48px); }
+/* Where links stack, the rows stand far enough apart that two areas never overlap. */
+@media (max-width: 900px) {
+  .subsite-footer-links { row-gap: 24px; }
+  .bionics-piece-nav-inner, .essay-hero-actions { row-gap: 20px; }
+}
