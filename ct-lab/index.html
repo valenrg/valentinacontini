@@ -87,7 +87,7 @@ main{overflow:clip}
 .experiments h2{max-width:1100px}
 .filter-line{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:28px;align-items:center}
 .filter-line .filter-intro{margin-right:16px;font:700 .7rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--bright)}
-.filter{border:1px solid #77707f;background:transparent;color:var(--paper);padding:11px 15px;min-height:44px;font:700 .71rem var(--display);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.filter{border:1px solid var(--violet-gray);background:transparent;color:var(--paper);padding:11px 15px;min-height:44px;font:700 .71rem var(--display);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .filter:hover,.filter[aria-pressed="true"]{background:var(--lab-magenta);color:var(--ink);border-color:var(--lab-magenta)}
 .results-meta{font:.72rem var(--mono);color:var(--muted-dark);margin-bottom:23px}
 .experiment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line-dark);border-left:1px solid var(--line-dark);align-items:stretch}
@@ -150,7 +150,7 @@ main{overflow:clip}
 .dialog-inner{padding:clamp(24px,4vw,54px)}
 .dialog-head{display:flex;justify-content:space-between;gap:25px;align-items:start}
 .dialog-eyebrow{font:700 .69rem var(--display);text-transform:uppercase;letter-spacing:.15em;color:var(--bright)}
-.dialog-close{border:1px solid #877c92;background:none;color:var(--paper);width:48px;height:48px;font-size:1.5rem;cursor:pointer;flex:0 0 auto}
+.dialog-close{border:1px solid var(--violet-gray);background:none;color:var(--paper);width:48px;height:48px;font-size:1.5rem;cursor:pointer;flex:0 0 auto}
 #dialogTitle{font:700 clamp(2.9rem,6vw,5.3rem)/.9 var(--display);letter-spacing:-.05em;text-transform:uppercase;margin:35px 0 20px}
 .dialog-lead{font-size:1.15rem;color:var(--muted-dark);max-width:620px;margin:0 0 42px}
 .dialog-details{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line-dark);border-left:1px solid var(--line-dark)}
@@ -165,7 +165,7 @@ main{overflow:clip}
 /* Full field file reads as its own page, while keeping this HTML a single offline file. */
 #fieldFileDialog{border:1px solid #a99cae;background:var(--paper);color:var(--ink);width:min(1180px,calc(100vw - 32px));max-width:none;max-height:min(94dvh,1200px);padding:0;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 30px 100px rgba(0,0,0,.45)}
 #fieldFileDialog::backdrop{background:rgba(8,6,12,.84)}
-.aura-dialog-bar{position:sticky;top:0;z-index:4;background:var(--paper);border-bottom:1px solid #c9bfce;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:17px clamp(20px,4vw,54px)}
+.aura-dialog-bar{position:sticky;top:0;z-index:4;background:var(--paper);border-bottom:1px solid var(--violet-gray);display:flex;align-items:center;justify-content:space-between;gap:22px;padding:17px clamp(20px,4vw,54px)}
 .aura-dialog-identity{min-width:0}
 .aura-dialog-identity span{display:block;color:var(--lab-magenta-ink);font:700 .68rem/1.4 var(--display);letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px}
 .aura-dialog-identity h2{font:700 clamp(1.1rem,2vw,1.55rem)/1 var(--display);letter-spacing:-.025em;margin:0;text-transform:uppercase}
