@@ -42,10 +42,12 @@ The common character is editorial technofuturism: direct, curious, technically g
 | Ink `#17141B` | Paper `#F7F5F2` | 16.75:1 |
 | Lab magenta `#FF38D1` | Ink `#17141B` | 5.85:1 |
 | Lab dark magenta `#9D006C` | Paper `#F7F5F2` | 7.28:1 |
-| Violet `#CFAFF4` | Ink `#17141B` | 9.14:1 |
+| Violet `#CFAFF4` | Ink `#17141B` | 9.63:1 |
+| White `#FFFFFF` | Core purple `#6D23C8` | 7.71:1 |
+| Lavender `#E7DDF4` | Core purple `#6D23C8` | 5.89:1 |
 | Collision violet `#B86CFF` | Ink `#17141B` | 5.75:1 |
 
-**Important:** purple `#6D23C8` against ink `#17141B` is only **2.36:1**: do not use this pair for normal-sized text. Design tokens can be verified while a particular application of those tokens is inaccessible.
+**Important:** purple `#6D23C8` against ink `#17141B` is only **2.36:1**: do not use this pair for normal-sized text. On core purple, violet `#CFAFF4` is only **4.07:1** and `#CAA9F7` only **3.86:1**: use white or lavender for small text there. Design tokens can be verified while a particular application of those tokens is inaccessible.
 
 ## 2 / Typography
 
@@ -53,7 +55,7 @@ The common character is editorial technofuturism: direct, curious, technically g
 
 **Normalized proposal:** set a reusable display/heading/eyebrow/body/mono hierarchy from these rules. Don't force identical CSS font sizes across miniwebsites, slides, and print. Prefer proportional hierarchy and readability to rigid point-size replication.
 
-**Licensing/distribution constraint:** The existing site contains embedded font data. This package **does not** copy or redistribute any font files or base64 font CSS. Glacial Indifference is always requested first; preview devices without it show a technical fallback. Embedding in another public site should use separately authorized font files from your own deployment system.
+**Licensing/distribution constraint:** The existing site contains embedded font data. Glacial Indifference is distributed here under the SIL Open Font License 1.1 as WOFF2 in `fonts/`, with the licence text (`OFL.txt`), and embedded in `components/bundle.css`. It is always requested first; where it cannot load, a technical fallback shows. Keep the licence text with the files wherever you redistribute them. Arrows, the middle dot and the euro sign are missing from the font and come from the fallback stack.
 
 ## 3 / Layout and geometry
 

@@ -21,12 +21,12 @@ Choose the representation from content: lists for items, tables for comparison, 
 ### 3. Use verified core foundations
 
 - Colors: ink `#17141B`, paper `#F7F5F2`, purple `#6D23C8`, lavender `#E7DDF4`, deep purple `#3C166D`.
-- Display: `"Glacial Indifference"` first, then fallbacks. Body: Inter/system sans. Never embed/share the original font binaries or copy existing source `@font-face` base64 blocks.
+- Display: `"Glacial Indifference"` first, then fallbacks. Body: Inter/system sans. The licensed WOFF2 files are in `fonts/` (SIL Open Font License): link `fonts/fonts.css`, keep `fonts/OFL.txt` with them, and do not copy `@font-face` blocks from other sources.
 - Layout: max-width `1500px`, gutter `clamp(20px, 4vw, 64px)`; mobile breakpoint near `900px`, compact near `560px`.
 - Geometry: sharp edges, hairline rules, spacious editorial composition.
 - Motion: subtle tile inverse and arrow shift ~220ms; honor reduced motion.
 
-**Accessibility exception:** core purple on ink is insufficient for small text (2.36:1); use lighter violet such as `#CFAFF4` on dark. Lab magenta on ink and darker magenta on paper have AA-level normal-text contrast. See guidelines for exact pairs.
+**Accessibility exception:** core purple on ink is insufficient for small text (2.36:1); use lighter violet such as `#CFAFF4` on dark. On a purple ground use white, or lavender `#E7DDF4` for small labels (5.89:1); `#CFAFF4` and `#CAA9F7` fail there (4.07:1 and 3.86:1). Button borders on ink are violet-gray `#B8AAC9`, not muted grey. Lab magenta on ink and darker magenta on paper have AA-level normal-text contrast. See guidelines for exact pairs.
 
 ### 4. Preferred components
 
@@ -50,13 +50,15 @@ Use the `vc-` namespaced examples in `components/bundle.css`. They are **propose
 
 ### 6. Technical requirements
 
-For standalone offline HTML, **inline** CSS and JS, no external library, image, font or network dependencies; check semantics, keyboard focus, responsive overflow and contrast. The stand-alone brand manual demonstrates this. For a site already built on the repository, you may reuse the repository's approved infrastructure but do not copy embedded font data into new deliverables.
+For standalone offline HTML, **inline** CSS and JS, no external library, image, font or network dependencies; check semantics, keyboard focus, responsive overflow and contrast. The stand-alone brand manual demonstrates this. For a site already built on the repository, you may reuse the repository's approved infrastructure. A standalone page may embed the Glacial Indifference `@font-face` blocks from `components/bundle.css` (the licence allows it); include the OFL notice from `fonts/OFL.txt` with the deliverable, and never take font data from any other source.
 
 ### 7. QA before delivery
 
 - Confirm expression and source path.
 - Test desktop, 390px mobile, 320px mobile, keyboard/focus and reduced motion.
-- Contrast check foreground on actual background, not only palette values.
+- Contrast check foreground on actual background, not only palette values. When replacing a colour, do not take the closest token blindly: check it on its ground.
+- Every standalone link and button has a tap area at least 44px high (`vc-tap` for small links), and no two areas overlap.
+- For the website, run the site check (`site-check.md`) and fix what it finds. Accepting a finding is Valentina's decision.
 - Ensure navigation, links and modals work with mouse, keyboard and touch.
 - Verify copied components do not conflict with existing class names (prefer `vc-` prefix).
 - Label decisions as verified, normalized/proposed, or unknown.
@@ -64,7 +66,7 @@ For standalone offline HTML, **inline** CSS and JS, no external library, image, 
 
 ## Prompt skeleton for another coding agent
 
-> Build [artifact type] for Valentina Contini using the design system package. Use the [core / ct-lab / collision-lab] expression. Keep the content truthful and the structure editorial. Start from `design-tokens.json`, `foundations.css` and `components/bundle.css`, adapted to the medium. Use Glacial Indifference for display typography when legitimately available, and Inter/system for body copy. Preserve purple on paper, use accessible violet on ink, and use CT LAB magenta only in that expression. No generic SaaS cards or unearned gradients. Honor keyboard focus, reduced motion and mobile layout. Deliver a checked artifact and list any proposed departures.
+> Build [artifact type] for Valentina Contini using the design system package. Use the [core / ct-lab / collision-lab] expression. Keep the content truthful and the structure editorial. Start from `tokens.json`, `tokens.css` and `components/bundle.css`, adapted to the medium. Use Glacial Indifference (bundled in `fonts/`) for display typography, and Inter/system for body copy. Preserve purple on paper, use accessible violet on ink, and use CT LAB magenta only in that expression. No generic SaaS cards or unearned gradients. Honor keyboard focus, reduced motion and mobile layout. Deliver a checked artifact and list any proposed departures.
 
 
-**Installation:** For repository-hosted pages, use `brand/tokens.css` and `brand/components/bundle.css`, or copy only necessary, namespaced declarations into a standalone offline HTML. See `brand/INTEGRATION.md`. Font files are not part of this package.
+**Installation:** For repository-hosted pages, use `brand/tokens.css` and `brand/components/bundle.css`, or copy only necessary, namespaced declarations into a standalone offline HTML. See `brand/INTEGRATION.md`. Glacial Indifference is part of this package in `fonts/` (WOFF2, SIL Open Font License), and `components/bundle.css` embeds it, so offline pages that include that CSS get the font. Inter is not bundled.

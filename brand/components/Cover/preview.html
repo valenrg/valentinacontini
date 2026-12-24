@@ -1,0 +1,24 @@
+<!-- @dsCard height=300 -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:var(--paper)}svg{display:block;width:960px;height:300px}
+.ground{fill:var(--paper)}.p{fill:var(--purple)}.pd{fill:var(--purple-deep)}.k{fill:var(--ink)}.l{fill:var(--lavender)}
+.rule{stroke:var(--paper);stroke-width:1;fill:none}.rule-i{stroke:var(--ink);stroke-width:1;fill:none}
+.name{font-family:var(--font-display);font-weight:700;font-size:64px;letter-spacing:-0.04em;fill:var(--ink);text-transform:uppercase}
+.tag{font-family:var(--font-body);font-size:13px;fill:var(--muted-light)}</style></head><body>
+<svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Valentina Contini">
+<!-- derivation
+blocks: purple 288x176, ink 192x176, purple-deep 192x124, lavender 288x124 (the brand's four section grounds at full value)
+arrangement: flush modular grid in two bands, right of x=480, the way pages alternate paper, ink, lavender and purple sections
+pattern: editorial hairlines (technical, sharp-edged, ruled): four 1px rules crossing the blocks at the grid joins, no radius anywhere
+scales: radius-none, block sides on 8px multiples (space-2, space-4 steps), rules at the system hairline weight -->
+<rect class="ground" width="960" height="300"/>
+<rect class="p" x="480" y="0" width="288" height="176"/>
+<rect class="k" x="768" y="0" width="192" height="176"/>
+<rect class="pd" x="480" y="176" width="192" height="124"/>
+<rect class="l" x="672" y="176" width="288" height="124"/>
+<path class="rule" d="M480 88H960M480 238H672"/>
+<path class="rule" d="M624 0V176"/>
+<path class="rule-i" d="M816 176V300"/>
+<text class="name" x="40" y="168">Valentina</text>
+<text class="name" x="40" y="228">Contini</text>
+<text class="tag" x="40" y="270">I research the future. Then I build bits of it.</text>
+</svg></body></html>

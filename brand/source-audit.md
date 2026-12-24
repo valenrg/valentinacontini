@@ -27,7 +27,7 @@ Calculated using WCAG relative luminance and 4.5:1 normal-text AA threshold:
 
 - `#6D23C8` on `#F7F5F2`: **7.08:1** (passes normal-text AA).
 - `#6D23C8` on `#17141B`: **2.36:1** (fails normal-text AA; should not be used for small dark-surface text).
-- `#CFAFF4` on `#17141B`: **9.14:1**.
+- `#CFAFF4` on `#17141B`: **9.63:1** (first printed as 9.14:1; recalculated 24 December 2026).
 - CT LAB `#FF38D1` on `#17141B`: **5.85:1**.
 - CT LAB `#9D006C` on `#F7F5F2`: **7.28:1**.
 - Collision Lab `#B86CFF` on `#17141B`: **5.75:1**.

@@ -5,24 +5,33 @@
   "files": [
     "INTEGRATION.md",
     "README.md",
+    "a2ui.md",
+    "a2ui/catalog.json",
+    "a2ui/renderer.js",
+    "a2ui/theme.css",
     "ai-instructions.md",
-    "api/components/Button.md",
-    "api/components/Dialog.md",
-    "api/components/EditorialTile.md",
-    "api/components/Field.md",
-    "api/components/FieldFileRow.md",
-    "api/components/Hero.md",
-    "api/components/ModeSwitch.md",
-    "api/components/Navigation.md",
-    "api/components/PageExample.md",
-    "api/components/Readout.md",
-    "api/components/SectionLead.md",
-    "api/components/Status.md",
-    "api/components/TextAction.md",
-    "api/tokens.md",
     "brand-guidelines.md",
+    "components/A2UIRenderer/README.md",
+    "components/A2UIRenderer/preview.html",
+    "components/AgentPanel/README.md",
+    "components/AgentPanel/preview.html",
+    "components/AgentPanelCTLab/README.md",
+    "components/AgentPanelCTLab/preview.html",
+    "components/AgentPanelCollisionLab/README.md",
+    "components/AgentPanelCollisionLab/preview.html",
+    "components/AgentPlan/README.md",
+    "components/AgentPlan/preview.html",
+    "components/AgentState/README.md",
+    "components/AgentState/preview.html",
+    "components/ApprovalGate/README.md",
+    "components/ApprovalGate/preview.html",
     "components/Button/README.md",
     "components/Button/preview.html",
+    "components/Calendar/README.md",
+    "components/Calendar/preview.html",
+    "components/Choice/README.md",
+    "components/Choice/preview.html",
+    "components/Cover/preview.html",
     "components/Dialog/README.md",
     "components/Dialog/preview.html",
     "components/EditorialTile/README.md",
@@ -37,29 +46,101 @@
     "components/ModeSwitch/preview.html",
     "components/Navigation/README.md",
     "components/Navigation/preview.html",
+    "components/Notice/README.md",
+    "components/Notice/preview.html",
     "components/PageExample/README.md",
     "components/PageExample/preview.html",
     "components/Readout/README.md",
     "components/Readout/preview.html",
     "components/SectionLead/README.md",
     "components/SectionLead/preview.html",
+    "components/Select/README.md",
+    "components/Select/preview.html",
     "components/Status/README.md",
     "components/Status/preview.html",
+    "components/Table/README.md",
+    "components/Table/preview.html",
+    "components/Tabs/README.md",
+    "components/Tabs/preview.html",
+    "components/TapArea/README.md",
+    "components/TapArea/preview.html",
     "components/TextAction/README.md",
     "components/TextAction/preview.html",
+    "components/ToolCall/README.md",
+    "components/ToolCall/preview.html",
     "components/bundle.css",
+    "fonts/GlacialIndifference-Bold.woff2",
+    "fonts/GlacialIndifference-Italic.woff2",
+    "fonts/GlacialIndifference-Regular.woff2",
+    "fonts/OFL.txt",
+    "fonts/README.md",
+    "fonts/fonts.css",
     "index.html",
+    "react/README.md",
+    "react/vc.js",
+    "site-check.md",
     "source-audit.md",
     "tokens.css",
     "tokens.json",
+    "tools/check-site.mjs",
+    "tools/check.mjs",
+    "tools/site-check.accepted.json",
+    "tools/site-check.config.json",
+    "tools/site-check.md",
+    "tools/validate-a2ui.py",
     "voice.md"
   ],
   "libraries": [],
   "components": [
     {
+      "name": "A2UIRenderer",
+      "group": "Agent",
+      "summary": "A React renderer (`a2ui/renderer.js`) that draws A2UI surfaces from `a2ui/catalog.json` using this system's components. The preview feeds it an agent message…"
+    },
+    {
+      "name": "AgentPanel",
+      "group": "Page patterns",
+      "summary": "How the agent parts compose on one surface: a kicker and the task as a claim with `AgentState` at the top right, then `AgentPlan`, the `ToolCall` trace, and …"
+    },
+    {
+      "name": "AgentPanelCollisionLab",
+      "group": "Page patterns",
+      "summary": "The agent panel in the Collision Lab expression: `data-theme=\"collision-lab\"` around a `data-surface=\"ink\"` section. The accent becomes `collision-violet` on…"
+    },
+    {
+      "name": "AgentPanelCTLab",
+      "group": "Page patterns",
+      "summary": "The agent panel in the CT LAB expression: `data-theme=\"ct-lab\"` around an `ink` section, where the accent is `lab-magenta`. On a `paper` section the same pan…"
+    },
+    {
+      "name": "AgentPlan",
+      "group": "Agent",
+      "summary": "The plan an agent shows before it acts and keeps updating while it works: numbered, ruled rows, each with a step title, one line of what it covers and an `Ag…"
+    },
+    {
+      "name": "AgentState",
+      "group": "Agent",
+      "summary": "What the agent is doing right now, as one of five fixed words with a square marker that repeats the meaning by shape: dashed (Thinking), half-filled (Using t…"
+    },
+    {
+      "name": "ApprovalGate",
+      "group": "Agent",
+      "summary": "Checkpoint where the agent stops and the person decides. Use it before anything that reaches other people, spends money, or cannot be undone. A sharp panel w…"
+    },
+    {
       "name": "Button",
       "group": "Actions",
       "summary": "A sharp-cornered, 44px-high outlined button for actions, toggles and filters; it fills with foreground on hover and with accent when selected."
+    },
+    {
+      "name": "Calendar",
+      "group": "Form",
+      "summary": "A month grid for choosing a single date, Monday first. Sharp, ruled, 44px cells in mono; the chosen day fills with the accent, today is underlined, days of o…"
+    },
+    {
+      "name": "Choice",
+      "group": "Form",
+      "summary": "Native checkboxes (several can be on) and radios (exactly one) in a labelled `fieldset`. Both are sharp 22px squares with a 1.5px border; the checkbox draws …"
     },
     {
       "name": "Dialog",
@@ -97,6 +178,11 @@
       "summary": "Wordmark on the left, a few concise links on the right, with an underline that grows from the left on hover, focus and the current page."
     },
     {
+      "name": "Notice",
+      "group": "Content",
+      "summary": "A short message after something happened: saved, sent, failed. A full-strength 1px border (2px `error` for an error), a meta line, one or two sentences and a…"
+    },
+    {
       "name": "PageExample",
       "group": "Page patterns",
       "summary": "An example page showing how the parts compose; copy the structure, not the words."
@@ -112,18 +198,43 @@
       "summary": "The opener for each page section: a numbered kicker and an uppercase headline on the left, a short lead paragraph on the right aligned to the headline's foot;…"
     },
     {
+      "name": "Select",
+      "group": "Form",
+      "summary": "A native `select` for choosing one option from a list of five or more. It reuses the `Field` frame: uppercase label, mono value, 44px height, a 1px border (2…"
+    },
+    {
       "name": "Status",
       "group": "Content",
       "summary": "A lifecycle label for a project, experiment or field file: one of five fixed words, with a square marker that repeats the meaning by shape."
     },
     {
+      "name": "Table",
+      "group": "Content",
+      "summary": "A ruled table for comparing records: a caption in the accent, uppercase column headers over a full-strength rule, hairlines between rows, numbers right-align…"
+    },
+    {
+      "name": "Tabs",
+      "group": "Content",
+      "summary": "Tabs for switching between views of one record without leaving the page (overview, implementation, failures). Uppercase labels, a hairline rule, and the acce…"
+    },
+    {
+      "name": "TapArea",
+      "group": "Actions",
+      "summary": "An invisible 44px tap area for links that must stay small: footer links, tags, the wordmark."
+    },
+    {
       "name": "TextAction",
       "group": "Actions",
       "summary": "A direct text link with an arrow that moves 5px on hover and focus; the default call to action instead of an oversized button."
+    },
+    {
+      "name": "ToolCall",
+      "group": "Agent",
+      "summary": "One tool invocation in an agent trace: the tool name in mono, an `AgentState`, the arguments exactly as sent in mono, and one plain sentence saying what came…"
     }
   ],
   "assetGroups": [],
-  "version": "2.0.0-repository-candidate",
-  "notes": "Portable repository-ready package: source ZIP had 13 components. No font binaries and no duplicated v1 files. Open index.html for offline reference.",
-  "componentCount": 13
+  "version": "2.1.0",
+  "notes": "Kept in step with the design system artifact in Claude. Includes Glacial Indifference under the SIL Open Font License. Open index.html for the offline reference.",
+  "componentCount": 28
 }

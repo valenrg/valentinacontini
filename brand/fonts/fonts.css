@@ -1,0 +1,4 @@
+/* Glacial Indifference, SIL Open Font License 1.1 (see OFL.txt). Use with tokens.css, which names it first in --font-display. */
+@font-face { font-family: "Glacial Indifference"; font-weight: 400; font-style: normal; font-display: swap; src: url("GlacialIndifference-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Glacial Indifference"; font-weight: 700; font-style: normal; font-display: swap; src: url("GlacialIndifference-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Glacial Indifference"; font-weight: 400; font-style: italic; font-display: swap; src: url("GlacialIndifference-Italic.woff2") format("woff2"); }
