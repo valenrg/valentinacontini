@@ -1,0 +1,53 @@
+name: Site check
+# Compares every page with the design system. It reports; it never changes a page.
+on:
+  push:
+    branches: [main]
+    paths: ["**.html", "**.css", "**.js", "**.mjs", "brand/**", ".github/workflows/site-check.yml"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      accept:
+        description: "Accept current findings: leave empty to only check, or write all, or kinds such as: colour, small control"
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: site-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    if: ${{ !inputs.accept }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.65.1
+      - name: Check every page
+        env: { REPORT_FILE: site-check-report.md }
+        run: node brand/tools/check-site.mjs
+      - name: Show the report
+        if: always()
+        run: if [ -f site-check-report.md ]; then cat site-check-report.md >> "$GITHUB_STEP_SUMMARY"; fi
+  accept:
+    if: ${{ inputs.accept }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.65.1
+      - name: Accept the findings
+        env: { KINDS: "${{ inputs.accept }}" }
+        run: if [ "$KINDS" = "all" ]; then node brand/tools/check-site.mjs --accept; else node brand/tools/check-site.mjs "--accept=$KINDS"; fi
+      - name: Save the accepted list
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add brand/tools/site-check.accepted.json
+          git diff --cached --quiet || { git commit -m "Site check: accept findings"; git push; }
