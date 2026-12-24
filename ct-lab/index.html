@@ -463,7 +463,7 @@ h1,h2,h3{overflow-wrap:break-word}
 
 
 
-   <article class="note"><div class="note-key">N·02 / In progress</div><h3>Living Canvas</h3><p>The hand-controlled visual system is underway. The interaction vocabulary and recorded behaviors will form its first technical field file.</p><button type="button" data-field-id="07">OPEN FIELD FILE <span class="arrow-ext" aria-hidden="true"></span></button></article>
+   <article class="note"><div class="note-key">N·02 / In progress</div><h3>Living Canvas</h3><p>Before the Apfelschorle, two hands could push and stretch a digital membrane. Now I'm rebuilding it from the notes that survived.</p><button type="button" data-field-id="07">OPEN FIELD FILE <span class="arrow-ext" aria-hidden="true"></span></button></article>
    <article class="note"><div class="note-key">N·03 / Ordered</div><h3>Brain KPI™</h3><p>Concept ready, hardware ordered. The design will be adapted once the device is on the desk; implementation details and outcomes aren't published yet.</p><button type="button" data-field-id="08">OPEN FIELD FILE <span class="arrow-ext" aria-hidden="true"></span></button></article>
    <article class="note"><div class="note-key">N·04 / Ordered</div><h3>Microduck Lab</h3><p>Hardware ordered. Early investigations can focus on development tools and simulation; physical results must wait until the robot is in hand.</p><button type="button" data-field-id="05">OPEN FIELD FILE <span class="arrow-ext" aria-hidden="true"></span></button></article>
   </div>
@@ -533,7 +533,7 @@ h1,h2,h3{overflow-wrap:break-word}
        <section class="aura-report-section" aria-labelledby="aura-limit-title">
         <div class="aura-section-head"><div class="label">The hard part</div><h3 id="aura-limit-title">What I couldn't do before this</h3></div>
         <p class="aura-prose">I didn't know how to connect an EEG collar to a tiny wearable computer. I didn't know how to make art out of signals either.</p>
-        <p class="aura-prose">The collar worked fine with my Mac. With the brooch, it kept disconnecting, and that's where I nearly gave up.</p>
+        <p class="aura-prose">The collar worked fine with my Mac. With the brooch, it kept disconnecting, and that's where I nearly gave up. It turned out the collar hangs up on anyone who doesn't pair securely. My Mac had been doing it all along without telling me.</p>
         <p class="aura-prose">I got the connection working with help from AI. But the dropouts had already taught me something: the piece needed a way to be alone. So now, when the signal disappears, ECLIPSE doesn't freeze or go dark. It keeps its last state and drifts into a quieter animation until the collar comes back.</p>
         <p class="aura-prose aura-turn">The bug became a behavior.</p>
        </section>
@@ -623,8 +623,8 @@ const documentedFieldFiles = {
   lead:'Hand movement becomes an input language for a live generative visual environment.',
   limit:"TouchDesigner. I'm a bloody beginner, and I picked a project built entirely on it.\n\nThen an Apfelschorle killed my Mac and took the TouchDesigner file with it. What survived was the conversation that built it. So I'm a bloody beginner, starting again.",
   intent:'Explore what changes when an artwork can be shaped directly with bare hands, using Leap Motion tracking and TouchDesigner.',
-  record:'The project is in progress. The planned interaction vocabulary includes hand position, openness, speed, two-hand distance and movement history.',
-  next:'Document the first tested gesture-to-visual mappings, the TouchDesigner network and a short performance recording.'
+  record:"Before the Apfelschorle, it worked. Two hands could push and stretch a digital membrane. Hand height set the depth, an open palm spread it, a fist concentrated it and speed added energy. It just didn't look good yet. Now I'm rebuilding it from the notes that survived.",
+  next:'Document the rebuilt gesture-to-visual mappings, the TouchDesigner network and a short performance recording.'
  },
  '08':{
   index:'003',status:'HARDWARE ORDERED',heading:'BRAIN KPI™',
@@ -650,7 +650,7 @@ let triggerBeforeDialog = null;
 let navigatingToFieldFile = false;
 const stateNotes = {
  '00':'AURA is completed. The technical Field File documents signal mapping, local processing, rendering and implementation boundaries.',
- '07':'Living Canvas is in progress. A short Field File records its goals, with technical observations to be added after testing.',
+ '07':"It worked before the Apfelschorle. Now I'm rebuilding it from the notes that survived.",
  '08':'Brain KPI™ is waiting for its hardware. A short Field File records its design intention; verified implementation findings can follow.',
  '05':'Microduck is ordered.'
 };
